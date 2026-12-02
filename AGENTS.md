@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Website architecture
+- Keep the explicitly requested scrolling home sections at `/` and the filterable publication archive at `/publications`; this preserves the intended navigation and shareable archive.
+- Keep document-derived academic records in a shared browser-safe data module and serve uploaded PDFs through asset pointers; this prevents inconsistent citations and binary repository growth.
+- Do not invent profile URLs, university email addresses or office details; omit unverified contact details until supplied.
