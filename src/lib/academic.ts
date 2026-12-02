@@ -3,12 +3,14 @@ import lrec from "@/assets/lrec2026.pdf.asset.json";
 import sub from "@/assets/sub30.pdf.asset.json";
 import lane from "@/assets/lane.pdf.asset.json";
 import dissertation from "@/assets/dissertation.pdf.asset.json";
+import semanticChange from "@/assets/semantic-change.pdf.asset.json";
 export const documents = {
   cv: cv.url,
   lrec: lrec.url,
   sub: sub.url,
   lane: lane.url,
   dissertation: dissertation.url,
+  semanticChange: semanticChange.url,
 };
 export const email = "jooyounglee05@gmail.com";
 export const profiles = [
@@ -52,6 +54,7 @@ export const publications: Publication[] = [
     type: "Conference Proceedings",
     venue:
       "Proceedings of the 6th International Workshop on Computational Approaches to Language Change (LChange ’26), pp. 110–123.",
+    pdf: documents.semanticChange,
   },
   {
     title: "LANE: Lexical adversarial negative examples for word sense disambiguation",
