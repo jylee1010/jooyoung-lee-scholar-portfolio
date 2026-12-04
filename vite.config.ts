@@ -9,10 +9,26 @@
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
+// GitHub Pages build (see .github/workflows/deploy-pages.yml): set GITHUB_PAGES_BASE to the
+// site's subpath, e.g. "/jooyoung-lee-scholar-portfolio/". Every route is then prerendered to
+// static HTML under that base. When unset (Lovable builds, local dev) nothing changes.
+const pagesBase = process.env["GITHUB_PAGES_BASE"];
+
 export default defineConfig({
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
     server: { entry: "server" },
+    ...(pagesBase && {
+      router: { basepath: pagesBase },
+      prerender: {
+        enabled: true,
+        crawlLinks: true,
+        autoSubfolderIndex: true,
+        // PDFs and images live under /__l5e/assets-v1/ and are fetched by the deploy workflow.
+        filter: (page: { path: string }) => !page.path.includes("/__l5e/"),
+      },
+    }),
   },
+  ...(pagesBase && { vite: { base: pagesBase } }),
 });

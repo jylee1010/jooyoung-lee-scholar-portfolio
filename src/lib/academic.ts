@@ -4,13 +4,14 @@ import sub from "@/assets/sub30.pdf.asset.json";
 import lane from "@/assets/lane.pdf.asset.json";
 import dissertation from "@/assets/dissertation.pdf.asset.json";
 import semanticChange from "@/assets/semantic-change.pdf.asset.json";
+import { withBase } from "@/lib/utils";
 export const documents = {
-  cv: cv.url,
-  lrec: lrec.url,
-  sub: sub.url,
-  lane: lane.url,
-  dissertation: dissertation.url,
-  semanticChange: semanticChange.url,
+  cv: withBase(cv.url),
+  lrec: withBase(lrec.url),
+  sub: withBase(sub.url),
+  lane: withBase(lane.url),
+  dissertation: withBase(dissertation.url),
+  semanticChange: withBase(semanticChange.url),
 };
 export const email = "jooyounglee05@gmail.com";
 export const profiles = [
