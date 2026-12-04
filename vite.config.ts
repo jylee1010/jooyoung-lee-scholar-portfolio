@@ -10,7 +10,7 @@
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
 // GitHub Pages build (see .github/workflows/deploy-pages.yml): set GITHUB_PAGES_BASE to the
-// site's subpath, e.g. "/jooyoung-lee-scholar-portfolio/". Every route is then prerendered to
+// site's subpath, e.g. "/jooyoung-lee/". Every route is then prerendered to
 // static HTML under that base. When unset (Lovable builds, local dev) nothing changes.
 const pagesBase = process.env["GITHUB_PAGES_BASE"];
 

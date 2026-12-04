@@ -28,7 +28,7 @@ npm run dev
 ## GitHub Pages
 
 `.github/workflows/deploy-pages.yml` publishes a static copy of the site to
-`https://jylee1010.github.io/jooyoung-lee-scholar-portfolio/` on every push to `main`.
+`https://jylee1010.github.io/jooyoung-lee/` on every push to `main`.
 
 - The build sets `GITHUB_PAGES_BASE`, which makes `vite.config.ts` prerender every route
   under the repository subpath. Without it (Lovable, local dev) the build is unchanged.
