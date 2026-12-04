@@ -5,6 +5,7 @@ import { PublicationEntry } from "@/components/publication-entry";
 import { documents, publications, courses, email, profiles } from "@/lib/academic";
 import portrait from "@/assets/jooyoung-lee-headshot.jpg.asset.json";
 import taxonomy from "@/assets/adverb-taxonomy-detail.png.asset.json";
+import { withBase } from "@/lib/utils";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -48,7 +49,7 @@ function Index() {
             <p className="mt-5 text-lg">Linguistics Researcher · Ph.D.</p>
             <p className="text-muted-foreground">Brown University</p>
           </div>
-          <img src={portrait.url} alt="Jooyoung Lee" className="academic-portrait shrink-0" />
+          <img src={withBase(portrait.url)} alt="Jooyoung Lee" className="academic-portrait shrink-0" />
         </div>
         <p className="hero-tagline mt-8">
           I study how meaning takes shape—
@@ -146,7 +147,7 @@ function Index() {
               computational lexical resources.
             </p>
             <img
-              src={taxonomy.url}
+              src={withBase(taxonomy.url)}
               alt="Adverb supersense taxonomy, showing manner, degree, temporal and other semantic categories"
               className="taxonomy-image mt-5"
             />

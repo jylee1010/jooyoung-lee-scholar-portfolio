@@ -3,13 +3,14 @@ import { useState } from "react";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { documents } from "@/lib/academic";
+import { withBase } from "@/lib/utils";
 const sections = ["About", "Research", "Teaching", "Contact"];
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
   const sectionLinks = sections.map((label) => (
     <Button key={label} asChild variant="ghost" size="sm">
-      <a className="nav-link" href={`/#${label.toLowerCase()}`} onClick={() => setOpen(false)}>
+      <a className="nav-link" href={withBase(`/#${label.toLowerCase()}`)} onClick={() => setOpen(false)}>
         {label}
       </a>
     </Button>
@@ -79,7 +80,7 @@ export function SiteFooter() {
       <div className="site-width flex flex-wrap items-center justify-between gap-3">
         <span>© 2026 Jooyoung Lee</span>
         <span>Linguistics · Providence, Rhode Island</span>
-        <a href="/#" className="text-primary">
+        <a href={withBase("/#")} className="text-primary">
           Back to top ↑
         </a>
       </div>
